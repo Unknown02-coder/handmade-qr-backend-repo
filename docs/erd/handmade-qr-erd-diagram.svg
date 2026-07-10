@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1180" viewBox="0 0 1800 1180">
+  <defs>
+    <style>
+      .bg{fill:#0b0b0d}
+      .title{fill:#fff;font-family:Arial, sans-serif;font-size:34px;font-weight:700}
+      .sub{fill:#b8b8b8;font-family:Arial, sans-serif;font-size:17px}
+      .box{fill:#151518;stroke:#f4f4f4;stroke-width:2;rx:18}
+      .head{fill:#fff}
+      .headText{fill:#0b0b0d;font-family:Arial, sans-serif;font-size:22px;font-weight:700}
+      .col{fill:#e9e9e9;font-family:Arial, sans-serif;font-size:16px}
+      .pk{fill:#fff;font-family:Arial, sans-serif;font-size:16px;font-weight:700}
+      .fk{fill:#cfcfcf;font-family:Arial, sans-serif;font-size:16px}
+      .line{stroke:#fff;stroke-width:2.4;fill:none}
+      .crow{stroke:#fff;stroke-width:2;fill:none}
+      .label{fill:#fff;font-family:Arial, sans-serif;font-size:15px;font-weight:700}
+      .note{fill:#a8a8a8;font-family:Arial, sans-serif;font-size:14px}
+    </style>
+    <marker id="dot" markerWidth="8" markerHeight="8" refX="4" refY="4">
+      <circle cx="4" cy="4" r="3.4" fill="#fff"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1800" height="1180"/>
+  <text class="title" x="70" y="70">Handmade QR ERD</text>
+  <text class="sub" x="70" y="102">Spring Boot + React QR 생성 및 관리 서비스 데이터베이스 설계</text>
+
+  <!-- users -->
+  <g id="users">
+    <rect class="box" x="720" y="150" width="360" height="360"/>
+    <path class="head" d="M738 150h324a18 18 0 0 1 18 18v54H720v-54a18 18 0 0 1 18-18z"/>
+    <text class="headText" x="752" y="195">users</text>
+    <text class="pk" x="750" y="255">PK  id : BIGINT</text>
+    <text class="col" x="750" y="286">UQ  email : VARCHAR(100)</text>
+    <text class="col" x="750" y="317">password : VARCHAR(255)</text>
+    <text class="col" x="750" y="348">nickname : VARCHAR(50)</text>
+    <text class="col" x="750" y="379">role : VARCHAR(20)</text>
+    <text class="col" x="750" y="410">status : VARCHAR(20)</text>
+    <text class="col" x="750" y="441">last_login_at : DATETIME</text>
+    <text class="col" x="750" y="472">created_at / updated_at</text>
+  </g>
+
+  <!-- qr_codes -->
+  <g id="qr_codes">
+    <rect class="box" x="700" y="660" width="400" height="420"/>
+    <path class="head" d="M718 660h364a18 18 0 0 1 18 18v54H700v-54a18 18 0 0 1 18-18z"/>
+    <text class="headText" x="732" y="705">qr_codes</text>
+    <text class="pk" x="730" y="765">PK  id : BIGINT</text>
+    <text class="fk" x="730" y="796">FK  user_id : BIGINT</text>
+    <text class="col" x="730" y="827">title : VARCHAR(100)</text>
+    <text class="col" x="730" y="858">qr_type : VARCHAR(30)</text>
+    <text class="col" x="730" y="889">content : TEXT</text>
+    <text class="col" x="730" y="920">description : VARCHAR(500)</text>
+    <text class="col" x="730" y="951">is_public : BOOLEAN</text>
+    <text class="col" x="730" y="982">UQ  public_key : VARCHAR(80)</text>
+    <text class="col" x="730" y="1013">status / scan_count / download_count</text>
+    <text class="col" x="730" y="1044">created_at / updated_at</text>
+  </g>
+
+  <!-- refresh_tokens -->
+  <g id="refresh_tokens">
+    <rect class="box" x="1200" y="155" width="390" height="260"/>
+    <path class="head" d="M1218 155h354a18 18 0 0 1 18 18v54h-390v-54a18 18 0 0 1 18-18z"/>
+    <text class="headText" x="1232" y="200">refresh_tokens</text>
+    <text class="pk" x="1230" y="260">PK  id : BIGINT</text>
+    <text class="fk" x="1230" y="291">FK  user_id : BIGINT</text>
+    <text class="col" x="1230" y="322">UQ  token : VARCHAR(500)</text>
+    <text class="col" x="1230" y="353">expired_at : DATETIME</text>
+    <text class="col" x="1230" y="384">created_at : DATETIME</text>
+  </g>
+
+  <!-- audit_logs -->
+  <g id="audit_logs">
+    <rect class="box" x="1210" y="500" width="390" height="300"/>
+    <path class="head" d="M1228 500h354a18 18 0 0 1 18 18v54h-390v-54a18 18 0 0 1 18-18z"/>
+    <text class="headText" x="1242" y="545">audit_logs</text>
+    <text class="pk" x="1240" y="605">PK  id : BIGINT</text>
+    <text class="fk" x="1240" y="636">FK  admin_user_id : BIGINT</text>
+    <text class="col" x="1240" y="667">action : VARCHAR(50)</text>
+    <text class="col" x="1240" y="698">target_type : VARCHAR(30)</text>
+    <text class="col" x="1240" y="729">target_id : BIGINT</text>
+    <text class="col" x="1240" y="760">description / created_at</text>
+  </g>
+
+  <!-- files -->
+  <g id="files">
+    <rect class="box" x="180" y="570" width="390" height="310"/>
+    <path class="head" d="M198 570h354a18 18 0 0 1 18 18v54H180v-54a18 18 0 0 1 18-18z"/>
+    <text class="headText" x="212" y="615">files</text>
+    <text class="pk" x="210" y="675">PK  id : BIGINT</text>
+    <text class="fk" x="210" y="706">FK  qr_code_id : BIGINT</text>
+    <text class="col" x="210" y="737">original_name : VARCHAR(255)</text>
+    <text class="col" x="210" y="768">UQ  stored_name : VARCHAR(255)</text>
+    <text class="col" x="210" y="799">file_path : VARCHAR(500)</text>
+    <text class="col" x="210" y="830">file_type / file_size / created_at</text>
+  </g>
+
+  <!-- qr_scan_logs -->
+  <g id="qr_scan_logs">
+    <rect class="box" x="180" y="930" width="390" height="220"/>
+    <path class="head" d="M198 930h354a18 18 0 0 1 18 18v54H180v-54a18 18 0 0 1 18-18z"/>
+    <text class="headText" x="212" y="975">qr_scan_logs</text>
+    <text class="pk" x="210" y="1035">PK  id : BIGINT</text>
+    <text class="fk" x="210" y="1066">FK  qr_code_id : BIGINT</text>
+    <text class="col" x="210" y="1097">ip_address / user_agent</text>
+    <text class="col" x="210" y="1128">scanned_at : DATETIME</text>
+  </g>
+
+  <!-- qr_download_logs -->
+  <g id="qr_download_logs">
+    <rect class="box" x="1210" y="880" width="390" height="230"/>
+    <path class="head" d="M1228 880h354a18 18 0 0 1 18 18v54h-390v-54a18 18 0 0 1 18-18z"/>
+    <text class="headText" x="1242" y="925">qr_download_logs</text>
+    <text class="pk" x="1240" y="985">PK  id : BIGINT</text>
+    <text class="fk" x="1240" y="1016">FK  qr_code_id : BIGINT</text>
+    <text class="fk" x="1240" y="1047">FK  user_id : BIGINT</text>
+    <text class="col" x="1240" y="1078">downloaded_at : DATETIME</text>
+  </g>
+
+  <!-- relationship lines -->
+  <path class="line" marker-start="url(#dot)" d="M900 510 L900 660"/>
+  <text class="label" x="920" y="590">1:N 생성</text>
+
+  <path class="line" marker-start="url(#dot)" d="M1080 260 L1200 260"/>
+  <text class="label" x="1106" y="245">1:N 토큰</text>
+
+  <path class="line" marker-start="url(#dot)" d="M1080 430 L1210 635"/>
+  <text class="label" x="1118" y="535">1:N 관리자 로그</text>
+
+  <path class="line" marker-start="url(#dot)" d="M700 770 L570 725"/>
+  <text class="label" x="585" y="705">1:N 파일</text>
+
+  <path class="line" marker-start="url(#dot)" d="M700 970 L570 1040"/>
+  <text class="label" x="585" y="1017">1:N 스캔</text>
+
+  <path class="line" marker-start="url(#dot)" d="M1100 985 L1210 995"/>
+  <text class="label" x="1125" y="970">1:N 다운로드</text>
+
+  <path class="line" marker-start="url(#dot)" d="M1080 470 C1320 470 1375 760 1405 880"/>
+  <text class="label" x="1325" y="840">1:N 사용자 다운로드</text>
+
+  <!-- legend -->
+  <rect x="70" y="150" width="420" height="250" rx="18" fill="#111114" stroke="#777" stroke-width="1.4"/>
+  <text class="title" x="100" y="200" style="font-size:24px">범례</text>
+  <text class="note" x="100" y="245">PK : 기본키</text>
+  <text class="note" x="100" y="278">FK : 외래키</text>
+  <text class="note" x="100" y="311">UQ : UNIQUE 제약조건</text>
+  <text class="note" x="100" y="344">1:N : 부모 데이터 1개가 자식 데이터 여러 개를 가짐</text>
+</svg>
