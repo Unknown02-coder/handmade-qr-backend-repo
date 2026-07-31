@@ -1,0 +1,324 @@
+### Signup success
+POST http://localhost:8080/auth/signup
+Content-Type: application/json
+
+{
+  "email": "min@email.com",
+  "password": "abcd1234",
+  "nickname": "seller_min"
+}
+
+### Signup fail - duplicate email
+POST http://localhost:8080/auth/signup
+Content-Type: application/json
+
+{
+  "email": "min@email.com",
+  "password": "abcd1234",
+  "nickname": "seller_min"
+}
+
+### Signup fail - missing fields
+POST http://localhost:8080/auth/signup
+Content-Type: application/json
+
+{
+  "email": "",
+  "password": "",
+  "nickname": ""
+}
+
+### Common error response - invalid JSON
+POST http://localhost:8080/auth/signup
+Content-Type: application/json
+
+{
+  "email": "broken-json"
+
+### Common error response - unauthorized
+GET http://localhost:8080/users/me
+
+### Login success
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "email": "min@email.com",
+  "password": "abcd1234"
+}
+
+### Login fail - wrong password
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "email": "min@email.com",
+  "password": "wrong1234"
+}
+
+### Admin login success
+POST http://localhost:8080/admin/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@email.com",
+  "password": "admin-password"
+}
+
+### Refresh token success
+POST http://localhost:8080/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "paste-refresh-token-here"
+}
+
+### Refresh token fail - missing token
+POST http://localhost:8080/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": ""
+}
+
+### My profile success
+GET http://localhost:8080/auth/me
+Authorization: Bearer paste-access-token-here
+
+### My account profile success
+GET http://localhost:8080/users/me
+Authorization: Bearer paste-access-token-here
+
+### My account profile update success
+PATCH http://localhost:8080/users/me
+Content-Type: application/json
+Authorization: Bearer paste-access-token-here
+
+{
+  "nickname": "updated_min"
+}
+
+### My account password update success
+PATCH http://localhost:8080/users/me/password
+Content-Type: application/json
+Authorization: Bearer paste-access-token-here
+
+{
+  "currentPassword": "abcd1234",
+  "newPassword": "newpass1234"
+}
+
+### My account delete success
+DELETE http://localhost:8080/users/me
+Authorization: Bearer paste-access-token-here
+
+### Logout success
+POST http://localhost:8080/auth/logout
+Content-Type: application/json
+
+{
+  "refreshToken": "paste-refresh-token-here"
+}
+
+### Create QR code success
+POST http://localhost:8080/qr-codes
+Content-Type: application/json
+Authorization: Bearer paste-access-token-here
+
+{
+  "title": "Class guide",
+  "qrType": "URL",
+  "content": "https://handmade.example.com/classes",
+  "description": "Weekend class reservation page",
+  "isPublic": true
+}
+
+### Create QR code fail - missing token
+POST http://localhost:8080/qr-codes
+Content-Type: application/json
+
+{
+  "title": "Class guide",
+  "qrType": "URL",
+  "content": "https://handmade.example.com/classes",
+  "description": "Weekend class reservation page",
+  "isPublic": true
+}
+
+### QR code preview success
+POST http://localhost:8080/qr-codes/preview
+Content-Type: application/json
+Authorization: Bearer paste-access-token-here
+
+{
+  "title": "Class guide",
+  "qrType": "URL",
+  "content": "https://handmade.example.com/classes",
+  "description": "Weekend class reservation page",
+  "isPublic": true
+}
+
+### QR code preview fail - invalid URL
+POST http://localhost:8080/qr-codes/preview
+Content-Type: application/json
+Authorization: Bearer paste-access-token-here
+
+{
+  "title": "Class guide",
+  "qrType": "URL",
+  "content": "not-url",
+  "description": "Weekend class reservation page",
+  "isPublic": true
+}
+
+### My QR code list success
+GET http://localhost:8080/qr-codes?page=0&size=10
+Authorization: Bearer paste-access-token-here
+
+### My QR code detail success
+GET http://localhost:8080/qr-codes/1
+Authorization: Bearer paste-access-token-here
+
+### Update QR code success
+PATCH http://localhost:8080/qr-codes/1
+Content-Type: application/json
+Authorization: Bearer paste-access-token-here
+
+{
+  "title": "Updated class guide",
+  "qrType": "TEXT",
+  "content": "Updated QR content",
+  "description": "Updated description",
+  "isPublic": false
+}
+
+### Delete QR code success
+DELETE http://localhost:8080/qr-codes/1
+Authorization: Bearer paste-access-token-here
+
+### QR download log success
+POST http://localhost:8080/qr-codes/1/download
+Authorization: Bearer paste-access-token-here
+
+### QR image download success
+GET http://localhost:8080/qr-codes/1/image
+Authorization: Bearer paste-access-token-here
+
+### Upload QR file success
+POST http://localhost:8080/qr-codes/1/files
+Authorization: Bearer paste-access-token-here
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="file"; filename="sample.txt"
+Content-Type: text/plain
+
+hello handmade qr
+--boundary--
+
+### QR file list success
+GET http://localhost:8080/qr-codes/1/files
+Authorization: Bearer paste-access-token-here
+
+### File download success
+GET http://localhost:8080/files/1/download
+Authorization: Bearer paste-access-token-here
+
+### File delete success
+DELETE http://localhost:8080/files/1
+Authorization: Bearer paste-access-token-here
+
+### Public QR code detail success
+GET http://localhost:8080/public/qr-codes/paste-public-key-here
+
+### Public QR scan log success
+POST http://localhost:8080/public/qr-codes/paste-public-key-here/scan
+
+### Public QR resolve success
+GET http://localhost:8080/public/qr-codes/paste-public-key-here/resolve
+
+### My QR scan log list success
+GET http://localhost:8080/qr-codes/1/scan-logs?page=0&size=10
+Authorization: Bearer paste-access-token-here
+
+### My dashboard success
+GET http://localhost:8080/dashboard/me
+Authorization: Bearer paste-access-token-here
+
+### Admin dashboard success
+GET http://localhost:8080/admin/dashboard
+Authorization: Bearer paste-admin-access-token-here
+
+### Admin user list success
+GET http://localhost:8080/admin/users?page=0&size=10
+Authorization: Bearer paste-admin-access-token-here
+
+### Admin user list with filters
+GET http://localhost:8080/admin/users?keyword=min&status=ACTIVE&page=0&size=10
+Authorization: Bearer paste-admin-access-token-here
+
+### Admin user status update success
+PATCH http://localhost:8080/admin/users/1/status
+Content-Type: application/json
+Authorization: Bearer paste-admin-access-token-here
+
+{
+  "status": "DELETED"
+}
+
+### Admin audit log list success
+GET http://localhost:8080/admin/audit-logs?page=0&size=10
+Authorization: Bearer paste-admin-access-token-here
+
+### Admin audit log list with filters
+GET http://localhost:8080/admin/audit-logs?action=USER_STATUS_UPDATE&targetType=USER&page=0&size=10
+Authorization: Bearer paste-admin-access-token-here
+
+### Admin QR scan log list success
+GET http://localhost:8080/admin/qr-scan-logs?page=0&size=10
+Authorization: Bearer paste-admin-access-token-here
+
+### Admin QR scan log list with filters
+GET http://localhost:8080/admin/qr-scan-logs?qrCodeId=1&ownerUserId=1&page=0&size=10
+Authorization: Bearer paste-admin-access-token-here
+
+### Admin QR download log list success
+GET http://localhost:8080/admin/qr-download-logs?page=0&size=10
+Authorization: Bearer paste-admin-access-token-here
+
+### Admin QR download log list with filters
+GET http://localhost:8080/admin/qr-download-logs?qrCodeId=1&ownerUserId=1&downloaderUserId=1&page=0&size=10
+Authorization: Bearer paste-admin-access-token-here
+
+### Admin file list success
+GET http://localhost:8080/admin/files?page=0&size=10
+Authorization: Bearer paste-admin-access-token-here
+
+### Admin file list with filters
+GET http://localhost:8080/admin/files?keyword=sample&qrCodeId=1&ownerUserId=1&fileType=text/plain&page=0&size=10
+Authorization: Bearer paste-admin-access-token-here
+
+### Admin file download success
+GET http://localhost:8080/admin/files/1/download
+Authorization: Bearer paste-admin-access-token-here
+
+### Admin file delete success
+DELETE http://localhost:8080/admin/files/1
+Authorization: Bearer paste-admin-access-token-here
+
+### Admin QR code list success
+GET http://localhost:8080/admin/qr-codes?page=0&size=10
+Authorization: Bearer paste-admin-access-token-here
+
+### Admin QR code list with filters
+GET http://localhost:8080/admin/qr-codes?keyword=class&status=ACTIVE&isPublic=true&page=0&size=10
+Authorization: Bearer paste-admin-access-token-here
+
+### Admin QR code status update success
+PATCH http://localhost:8080/admin/qr-codes/1/status
+Content-Type: application/json
+Authorization: Bearer paste-admin-access-token-here
+
+{
+  "status": "DELETED"
+}
