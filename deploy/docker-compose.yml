@@ -1,0 +1,29 @@
+services:
+  frontend:
+    image: ${FRONTEND_IMAGE:-handmade-qr-frontend:latest}
+    container_name: handmade-qr-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  backend:
+    image: ${BACKEND_IMAGE:-handmade-qr-backend:latest}
+    container_name: handmade-qr-backend
+    environment:
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_NAME: ${DB_NAME:-handmade_qr}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      FILE_UPLOAD_DIR: /app/uploads/qr-files
+    volumes:
+      - backend_uploads:/app/uploads
+    expose:
+      - "8080"
+    restart: unless-stopped
+
+volumes:
+  backend_uploads:

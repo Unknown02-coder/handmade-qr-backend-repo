@@ -1,14 +1,15 @@
 pipeline {
     agent any
 
-    tools {
-        jdk 'jdk17'
-        gradle 'gradle8'
+    environment {
+        IMAGE_NAME = 'handmade-qr-backend'
+        IMAGE_TAG = "${env.BUILD_NUMBER}"
     }
 
     options {
         timestamps()
         disableConcurrentBuilds()
+        buildDiscarder(logRotator(numToKeepStr: '10'))
     }
 
     stages {
@@ -18,13 +19,25 @@ pipeline {
             }
         }
 
-        stage('Backend Test') {
+        stage('Test Backend') {
             steps {
                 script {
                     if (isUnix()) {
-                        sh 'gradle test'
+                        sh './gradlew clean test'
                     } else {
-                        bat 'gradle test'
+                        bat 'gradlew.bat clean test'
+                    }
+                }
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                script {
+                    if (isUnix()) {
+                        sh "docker build -t ${IMAGE_NAME}:${IMAGE_TAG} -t ${IMAGE_NAME}:latest ."
+                    } else {
+                        bat "docker build -t %IMAGE_NAME%:%IMAGE_TAG% -t %IMAGE_NAME%:latest ."
                     }
                 }
             }
@@ -33,11 +46,13 @@ pipeline {
 
     post {
         success {
-            echo 'Backend Jenkins CI 성공: 테스트가 정상 완료되었습니다.'
+            echo 'Backend Docker CI success: tests and image build completed.'
         }
         failure {
-            echo 'Backend Jenkins CI 실패: 콘솔 로그를 확인하세요.'
+            echo 'Backend Docker CI failed: check the Jenkins console log.'
+        }
+        always {
+            junit allowEmptyResults: true, testResults: 'build/test-results/test/*.xml'
         }
     }
 }
-
