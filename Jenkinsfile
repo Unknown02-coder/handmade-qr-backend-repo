@@ -25,25 +25,25 @@ pipeline {
             }
         }
 
-        stage('Test Backend') {
+        stage('Verify Backend Tests') {
             steps {
                 script {
                     if (isUnix()) {
-                        sh './gradlew clean test'
+                        sh "docker build --target test -t ${IMAGE_NAME}:test-check-${IMAGE_TAG} ."
                     } else {
-                        bat 'gradlew.bat clean test'
+                        bat "docker build --target test -t %IMAGE_NAME%:test-check-%IMAGE_TAG% ."
                     }
                 }
             }
         }
 
-        stage('Build Backend Artifact') {
+        stage('Verify Backend Artifact') {
             steps {
                 script {
                     if (isUnix()) {
-                        sh './gradlew bootJar'
+                        sh "docker build --target build -t ${IMAGE_NAME}:build-check-${IMAGE_TAG} ."
                     } else {
-                        bat 'gradlew.bat bootJar'
+                        bat "docker build --target build -t %IMAGE_NAME%:build-check-%IMAGE_TAG% ."
                     }
                 }
             }
@@ -98,9 +98,6 @@ pipeline {
         }
         failure {
             echo 'Backend Docker CI failed: check the Jenkins console log.'
-        }
-        always {
-            junit allowEmptyResults: true, testResults: 'build/test-results/test/*.xml'
         }
     }
 }
