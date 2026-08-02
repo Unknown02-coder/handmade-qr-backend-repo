@@ -37,6 +37,18 @@ pipeline {
             }
         }
 
+        stage('Build Backend Artifact') {
+            steps {
+                script {
+                    if (isUnix()) {
+                        sh './gradlew bootJar'
+                    } else {
+                        bat 'gradlew.bat bootJar'
+                    }
+                }
+            }
+        }
+
         stage('Build Docker Image') {
             steps {
                 script {
