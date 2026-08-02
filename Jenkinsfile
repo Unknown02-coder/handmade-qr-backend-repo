@@ -1,9 +1,15 @@
 pipeline {
     agent any
 
+    parameters {
+        string(name: 'DOCKER_NAMESPACE', defaultValue: 'your-dockerhub-username', description: 'Docker Hub username or organization')
+    }
+
     environment {
         IMAGE_NAME = 'handmade-qr-backend'
         IMAGE_TAG = "${env.BUILD_NUMBER}"
+        LATEST_TAG = 'latest'
+        DOCKER_CREDENTIALS_ID = 'docker-hub-credentials'
     }
 
     options {
@@ -34,10 +40,40 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 script {
+                    def image = "${params.DOCKER_NAMESPACE}/${IMAGE_NAME}:${IMAGE_TAG}"
+                    def latest = "${params.DOCKER_NAMESPACE}/${IMAGE_NAME}:${LATEST_TAG}"
+
                     if (isUnix()) {
-                        sh "docker build -t ${IMAGE_NAME}:${IMAGE_TAG} -t ${IMAGE_NAME}:latest ."
+                        sh "docker build -t ${image} -t ${latest} ."
                     } else {
-                        bat "docker build -t %IMAGE_NAME%:%IMAGE_TAG% -t %IMAGE_NAME%:latest ."
+                        bat "docker build -t ${image} -t ${latest} ."
+                    }
+                }
+            }
+        }
+
+        stage('Push Docker Image') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: "${DOCKER_CREDENTIALS_ID}", usernameVariable: 'DOCKER_USERNAME', passwordVariable: 'DOCKER_PASSWORD')]) {
+                    script {
+                        def image = "${params.DOCKER_NAMESPACE}/${IMAGE_NAME}:${IMAGE_TAG}"
+                        def latest = "${params.DOCKER_NAMESPACE}/${IMAGE_NAME}:${LATEST_TAG}"
+
+                        if (isUnix()) {
+                            sh """
+                                echo "\$DOCKER_PASSWORD" | docker login -u "\$DOCKER_USERNAME" --password-stdin
+                                docker push ${image}
+                                docker push ${latest}
+                                docker logout
+                            """
+                        } else {
+                            bat """
+                                echo %DOCKER_PASSWORD% | docker login -u %DOCKER_USERNAME% --password-stdin
+                                docker push ${image}
+                                docker push ${latest}
+                                docker logout
+                            """
+                        }
                     }
                 }
             }
@@ -46,7 +82,7 @@ pipeline {
 
     post {
         success {
-            echo 'Backend Docker CI success: tests and image build completed.'
+            echo 'Backend Docker CI success: tests, image build, and Docker Hub push completed.'
         }
         failure {
             echo 'Backend Docker CI failed: check the Jenkins console log.'
