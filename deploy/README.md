@@ -2,6 +2,47 @@
 
 This folder is the EC2 runtime template.
 
+## Run frontend, backend, and MySQL together
+
+Use this version when one server runs everything with Docker Compose.
+
+```bash
+cp .env.local.example .env.local
+vi .env.local
+docker compose --env-file .env.local -f docker-compose.local.yml pull
+docker compose --env-file .env.local -f docker-compose.local.yml up -d
+```
+
+Open the frontend:
+
+```text
+http://localhost:3000
+```
+
+On EC2, use the EC2 public IP or domain instead of `localhost`.
+
+Check logs:
+
+```bash
+docker compose --env-file .env.local -f docker-compose.local.yml logs -f
+```
+
+Stop containers:
+
+```bash
+docker compose --env-file .env.local -f docker-compose.local.yml down
+```
+
+Reset containers and MySQL data:
+
+```bash
+docker compose --env-file .env.local -f docker-compose.local.yml down -v
+```
+
+## Run with an external database
+
+Use `docker-compose.yml` when MySQL is outside Docker, for example AWS RDS.
+
 ## Files on EC2
 
 Place these files under:
